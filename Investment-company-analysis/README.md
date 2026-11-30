@@ -160,20 +160,19 @@ Page 3 – Transaction Analysis
 
 A currency slicer allows users to filter the report and analyze currencies and countries separately.
 
-
 Dashboard Screenshots
 
 Page 1 – Financial Performance
 
-![Financial Performance](Visualizations/01_Financial_Performance.png)
+![Financial Performance](Visualizations/01-%20Financial_Performance.png)
 
 Page 2 – Country & Marketing Performance
 
-![Country & Marketing Performance](Visualizations/02_Country_Marketing_Performance.png)
+![Country & Marketing Performance](Visualizations/Country_Marketing_Performance.png)
 
-Page 3 – Transaction Analysis
+Page 3 – Transaction Analysis 
 
-![Transaction Analysis](Visualizations/03_Transaction_Analysis.png)
+![Transaction Analysis](Visualizations/03-%20Transaction_Analysis.png)
 
 
 10. Project Structure
