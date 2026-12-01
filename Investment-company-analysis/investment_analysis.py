@@ -82,19 +82,6 @@ print(df.describe())
 print(df.info())
 print(df['customer_segment'].unique())
 
-# segment_sales = (
-#     df.groupby('customer_segment')['sales'].sum()
-#     .sort_values(ascending=False)
-#     .head(3)
-# )
-# print(segment_sales)
-# segment_sales.plot(kind='bar')
-# plt.title('Segment Sales')
-# plt.xlabel('Customer Segment')
-# plt.ylabel('Sales')
-# plt.savefig('segment_sales.png')
-# plt.show()
-
 df = df.rename(columns={
     'investment_product': 'Product'
 })
@@ -103,19 +90,6 @@ print(df.info())
 
 print(df['Product'].nunique())
 print(df['Product'].unique())
-
-# product_sales = (
-#     df.groupby('Product')['sales'].sum()
-#     .sort_values(ascending=False)
-#     .head(10)
-# )
-# print(product_sales)
-# product_sales.plot(kind='bar')
-# plt.title('Top 10 Product')
-# plt.xlabel('Product')
-# plt.ylabel('Sales')
-# plt.savefig('product_sales.png')
-# plt.show()
 
 sales_products = (
     df.groupby('Product').agg(
@@ -221,18 +195,6 @@ df['asset_class'] = df['asset_class'].str.strip()
 df['asset_class'] = df['asset_class'].str.title()
 print(df['asset_class'].value_counts())
 
-# asset_class_sales = (
-#     df.groupby('asset_class')['sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(asset_class_sales)
-# asset_class_sales.plot(kind='bar')
-# plt.title('Asset Class Sales')
-# plt.xlabel('Asset Class')
-# plt.ylabel('Sales')
-# plt.savefig('asset_class_sales.png')
-# plt.show()
-
 df['risk_profile'] = df['risk_profile'].str.strip()
 
 
@@ -240,18 +202,6 @@ df['city'] = df['city'].str.strip()
 df['city'] = df['city'].str.title()
 
 print(df['city'].value_counts())
-
-# city_sales = (
-#     df.groupby('city')['sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(city_sales)
-# city_sales.plot(kind='bar')
-# plt.title('City Sales')
-# plt.xlabel('City')
-# plt.ylabel('Sales')
-# plt.savefig('city_sales.png')
-# plt.show()
 
 
 df['transaction_status'] = df['transaction_status'].str.strip()
@@ -262,17 +212,6 @@ df['customer_segment'] = df['customer_segment'].str.strip()
 df['customer_segment'] = df['customer_segment'].str.title()
 print(df['customer_segment'].value_counts())
 
-# customer_segment_sales = (
-#     df.groupby('customer_segment')['sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(customer_segment_sales)
-# customer_segment_sales.plot(kind='bar')
-# plt.title('Customer Segment Sales')
-# plt.xlabel('Customer Segment')
-# plt.ylabel('Sales')
-# plt.savefig('customer_segment_sales.png')
-# plt.show()
 
 text_columns = ['city', 'state', 'Product', 'asset_class', 'investment_horizon',
                 'risk_profile', 'sales_channel', 'transaction_status', 'customer_segment']
@@ -323,10 +262,6 @@ print(duplicate_ids.sort_values('Transaction_Id'))
 
 # print(df.info())
 
-# print(df['Customer_Name'].duplicated().sum())
-# print(df['Customer_Name'].value_counts())
-# print(df['Customer_Name'].nunique())
-# print(df['Customer_Name'].unique())
 
 columns_to_check = [
     'Transaction_Id',
@@ -353,9 +288,6 @@ print(df[['Price', 'Quantity', 'Profit', 'Sales']].describe())
 negative_profits = df[df['Profit'] < 0]
 print(negative_profits)
 
-# pd.set_option('display.max_rows', None)
-# pd.set_option('display.max_columns', None)
-# pd.set_option('display.width', None)
 
 print(negative_profits
       [[
@@ -399,16 +331,16 @@ print(loss_analysis.round(2))
 
 print(df['Product'].nunique())
 
-# loss_analysis['Loss_Percentage'].plot(
-#     kind='bar',
-#     figsize=(10, 6),
-#     title='Percentage of Loss-Making Transactions by Products'
-# )
-# plt.xlabel('Investment Product')
-# plt.ylabel('Loss Percentage (%)')
-# plt.xticks(rotation=45, ha='right')
-# plt.tight_layout()
-# plt.show()
+loss_analysis['Loss_Percentage'].plot(
+    kind='bar',
+    figsize=(10, 6),
+    title='Percentage of Loss-Making Transactions by Products'
+)
+plt.xlabel('Investment Product')
+plt.ylabel('Loss Percentage (%)')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+plt.show()
 
 
 sum_product = df.groupby('Product')['Profit'].agg([
@@ -467,51 +399,20 @@ eur_sales = eur_sales.sort_values('sum', ascending=False)
 print(eur_sales.round(2))
 
 
-# sales_country = (
-#     df.groupby('Country')['Sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(sales_country)
-# sales_country.plot(kind='bar')
-# plt.title('Sales per Country')
-# plt.xlabel('Country')
-# plt.ylabel('Sales')
-# plt.savefig('sales_country.png')
-# plt.xticks(rotation=45, ha='right')
-# plt.tight_layout()
-# plt.show()
+sales_country = (
+    df.groupby('Country')['Sales'].sum()
+    .sort_values(ascending=False)
+)
+print(sales_country)
+sales_country.plot(kind='bar')
+plt.title('Sales per Country')
+plt.xlabel('Country')
+plt.ylabel('Sales')
+plt.savefig('sales_country.png')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+plt.show()
 
-
-# city_sales = (
-#     df.groupby('City')['Sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(city_sales)
-# city_sales.plot(kind='bar')
-# plt.title('Sales per City')
-# plt.xlabel('City')
-# plt.ylabel('Sales')
-# plt.savefig('city_sales.png')
-# plt.xticks(rotation=45, ha='right')
-# plt.tight_layout()
-# plt.show()
-
-
-# eur_df1 = df[df['Currency'] == 'EUR']
-
-# eur_sales1 = df.groupby('City')['Sales'].agg(['sum', 'count', 'mean'])
-
-# eur_sales1 = eur_sales1.sort_values('sum', ascending=False)
-
-# print(eur_sales1.round(2))
-
-# aud1_df = df[df['Currency'] == 'AUD']
-
-# aud1_df = df.groupby('Country')['Sales'].agg(['sum', 'count', 'mean'])
-
-# aud1_df = aud1_df.sort_values('mean', ascending=False)
-
-# print(aud1_df.round(2))
 
 country_analysis = df.groupby('Country').agg(
     transaction_count=('Sales', 'count'),
@@ -592,71 +493,23 @@ print(city_sales.round(2))
 
 df = df.drop_duplicates()
 
-# category_sales = (
-#     df.groupby('Category')['Sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(category_sales)
-# category_sales.plot(kind='bar')
-# plt.title('Category Sales')
-# plt.xlabel('Category')
-# plt.ylabel('Sales')
-# plt.savefig('category_sales.png')
-# plt.xticks(rotation=45, ha='right')
-# plt.tight_layout()
-# plt.show()
 
 print(df.info())
 
-# print(df['Marketing_Campaign'].unique())
-# print(df['Marketing_Campaign'].nunique())
+marketing_campaign_sales = (
+    df.groupby('Marketing_Campaign')['Sales'].sum()
+    .sort_values(ascending=False)
+)
+print(marketing_campaign_sales)
+marketing_campaign_sales.plot(kind='bar')
+plt.title('Marketing Campaign Sales')
+plt.xlabel('Marketing Campaign')
+plt.ylabel('Sales')
+plt.savefig('marketing_campaign_sales.png')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+plt.show()
 
-# marketing_campaign_sales = (
-#     df.groupby('Marketing_Campaign')['Sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(marketing_campaign_sales)
-# marketing_campaign_sales.plot(kind='bar')
-# plt.title('Marketing Campaign Sales')
-# plt.xlabel('Marketing Campaign')
-# plt.ylabel('Sales')
-# plt.savefig('marketing_campaign_sales.png')
-# plt.xticks(rotation=45, ha='right')
-# plt.tight_layout()
-# plt.show()
-
-
-# europesales_df = df[df['Currency'] == 'EUR']
-# countrysales_df = df[df['Country'] == 'Belgium']
-
-# belgiumsales1 = countrysales_df.groupby(
-#     'Country')['Sales'].agg(['sum', 'mean', 'count'])
-# belgiumsales1 = countrysales_df.groupby(
-#     'Product')['Sales'].agg(['sum', 'mean', 'count'])
-# belgiumsales1 = belgiumsales1.sort_values('mean', ascending=False)
-# print(belgiumsales1.round(2))
-
-
-country = df[df['Country'] == 'Belgium']
-print(df[df['Product'] == 'Agriculture Futures Strategy'])
-
-
-country_currency_df = df
-[df['Currency'] == 'EUR']
-
-# market_campagin_sales1 = (
-#     df.groupby('Market_Campaign')['Sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(market_campagin_sales1)
-# market_campagin_sales1.plot(kind='bar')
-# plt.title('Campaign Market Sales')
-# plt.xlabel('Campaign Market 2')
-# plt.ylabel('Sales')
-# plt.savefig('market_campaign_sales1.png')
-# plt.xticks(rotation=45, ha='right')
-# plt.tight_layout()
-# plt.show()
 
 print(df['Country'].unique())
 print(df['Currency'].unique())
@@ -710,23 +563,23 @@ print(sales)
 
 curr_df = df[df['Currency'] == 'EUR']
 
-# campaign_analysis = (
-#     curr_df.groupby('Marketing_Campaign')['Sales'].sum()
-#     .sort_values(ascending=False)
-# )
-# print(campaign_analysis)
+campaign_analysis = (
+    curr_df.groupby('Marketing_Campaign')['Sales'].sum()
+    .sort_values(ascending=False)
+)
+print(campaign_analysis)
 
-# market_campaign = (
-#     curr_df.groupby('Marketing_Campaign')['Transaction_Id'].count()
-#     .sort_values(ascending=False)
-# )
-# print(market_campaign)
+market_campaign = (
+    curr_df.groupby('Marketing_Campaign')['Transaction_Id'].count()
+    .sort_values(ascending=False)
+)
+print(market_campaign)
 
-# market_analysis = (
-#     curr_df.groupby('Marketing_Campaign')['Sales'].mean()
-#     .sort_values(ascending=False)
-# )
-# print(market_analysis)
+market_analysis = (
+    curr_df.groupby('Marketing_Campaign')['Sales'].mean()
+    .sort_values(ascending=False)
+)
+print(market_analysis)
 
 campaign_analysis = curr_df.groupby('Marketing_Campaign').agg(
     Total_Sales=('Sales', 'sum'),
@@ -797,23 +650,23 @@ price_quantity_sales = df[['Price', 'Quantity', 'Sales']]
 correlation = price_quantity_sales.corr()
 print(correlation)
 
-# eur1_df = df[df['Currency'] == 'EUR']
-# price_quantity_sales1 = eur1_df[['Price', 'Quantity', 'Sales']]
-# correlation1 = price_quantity_sales1.corr()
-# print(correlation1)
-# plt.scatter(eur1_df['Price'], eur1_df['Sales'])
-# plt.title('Relationship between Price and Sales')
-# plt.ylabel('Price (€)')
-# plt.xlabel('Sales (€)')
-# plt.tight_layout()
-# plt.show()
+eur1_df = df[df['Currency'] == 'EUR']
+price_quantity_sales1 = eur1_df[['Price', 'Quantity', 'Sales']]
+correlation1 = price_quantity_sales1.corr()
+print(correlation1)
+plt.scatter(eur1_df['Price'], eur1_df['Sales'])
+plt.title('Relationship between Price and Sales')
+plt.ylabel('Price (€)')
+plt.xlabel('Sales (€)')
+plt.tight_layout()
+plt.show()
 
-# plt.scatter(eur1_df['Quantity'], eur1_df['Sales'])
-# plt.title('Relationship between Quantity and Sales')
-# plt.ylabel('Quantity')
-# plt.xlabel('Sales (€)')
-# plt.tight_layout()
-# plt.show()
+plt.scatter(eur1_df['Quantity'], eur1_df['Sales'])
+plt.title('Relationship between Quantity and Sales')
+plt.ylabel('Quantity')
+plt.xlabel('Sales (€)')
+plt.tight_layout()
+plt.show()
 
 df['Calculated_Sales'] = df['Quantity'] * df['Price']
 
@@ -845,9 +698,9 @@ print(df.nlargest(5, 'Difference_percentage')
 print(df.nsmallest(5, 'Difference_percentage')
       [['Price', 'Quantity', 'Sales', 'Sales_difference', 'Calculated_Sales', 'Difference_percentage']])
 
-pd.set_option('display.max_columns', None)
-pd.set_option('display.width', None)
-pd.set_option('display.max_colwidth', None)
+# pd.set_option('display.max_columns', None)
+# pd.set_option('display.width', None)
+# pd.set_option('display.max_colwidth', None)
 
 print(df['Difference_percentage'].describe().round(2))
 
@@ -884,13 +737,13 @@ print(difference_counts.to_string())
 
 print(df['Difference_percentage'].abs().mean().round(2))
 
-# print(df['Sales'].apply(
-#     lambda x: 'positive' if x > 0 else 'Negative' if x < 0 else 'Zero'
-# ).value_counts())
+print(df['Sales'].apply(
+    lambda x: 'positive' if x > 0 else 'Negative' if x < 0 else 'Zero'
+).value_counts())
 
-# print(df['Sales_difference'].apply(
-#     lambda x: 'Positive' if x > 0 else 'Negative' if x < 0 else 'Zero'
-# ).value_counts())
+print(df['Sales_difference'].apply(
+    lambda x: 'Positive' if x > 0 else 'Negative' if x < 0 else 'Zero'
+).value_counts())
 
 print(df['Sales'].describe())
 
@@ -994,7 +847,7 @@ for metric in ['Total_Sales', 'Average_Sales', 'Total_Count']:
     print(campaign_analysis[metric].idxmax())
     print(campaign_analysis[metric].max())
 
-# sles_df = df[
+# sales_df = df[
 #     (df["Currency"] == "EUR") &
 #     (df["Country"] == "Belgium")
 # ]
@@ -1003,68 +856,6 @@ for metric in ['Total_Sales', 'Average_Sales', 'Total_Count']:
 # print(sles_analysis.round(2))
 
 
-# for currency in currencies:
-#     currency1_df = df[df["Currency"] == currency]
-
-#     q1 = currency1_df["Sales"].quantile(0.25)
-#     q3 = currency1_df["Sales"].quantile(0.75)
-
-#     iqr = q3 - q1
-
-#     lower_bound = q1 - (1.5 * iqr)
-#     upper_bound = q3 + (1.5 * iqr)
-
-#     sales_outliers = currency1_df[
-#         (currency1_df["Sales"] < lower_bound) |
-#         (currency1_df["Sales"] > upper_bound)
-#     ]
-
-#     print(f"\nCurrency: {currency}")
-#     # print(f"Lower Bound: {lower_bound:.2f}")
-#     # print(f"Upper Bound: {upper_bound:.2f}")
-#     print(f"\nPotential Outliers: {len(sales_outliers)}")
-for currency in currencies:
-    currency1_df = df[df['Currency'] == currency]
-
-    q1 = currency1_df["Sales"].quantile(0.25)
-    q3 = currency1_df["Sales"].quantile(0.75)
-
-    iqr = q3 - q1
-
-    lower_bound = q1 - (1.5 * iqr)
-    upper_bound = q3 + (1.5 * iqr)
-
-    sales_outliers = currency1_df[
-        (currency1_df['Sales'] < lower_bound) &
-        (currency1_df['Sales'] > upper_bound)
-    ]
-
-    print(f"\nCurrency: {currency}")
-    # print(f"Lower Bound: {lower_bound:.2f}")
-    # print(f"Upper Bound: {upper_bound:.2f}")
-    print(f"\nPotential Outliers: {len(sales_outliers)}")
-
-for currency in currencies:
-    currency1_df = df[df["Currency"] == currency]
-
-    q1 = currency1_df["Sales"].quantile(0.25)
-    q3 = currency1_df["Sales"].quantile(0.75)
-
-    iqr = q3 - q1
-
-    lower_bound1 = q1 - (1.5 * iqr)
-    upper_bound1 = q3 + (1.5 * iqr)
-
-    sales_outliers1 = currency1_df[
-        (currency1_df["Sales"] < lower_bound1) |
-        (currency1_df["Sales"] > upper_bound1)
-    ]
-    print(f"\nCurrency: {currency}")
-    print(f"Potential Outliers: {len(sales_outliers1)}")
-
-print(sales_outliers1[
-    ['Transaction_Id', 'Sales', 'Currency']
-])
 
 
 outliers_list = []
@@ -1105,11 +896,6 @@ print(df['Gender'].value_counts())
 print(df['Investment_Horizon'].value_counts())
 
 
-# currency_sales = (
-#     df.groupby("Currency")["Sales"].sum()
-#     .sort_values(ascending=False)
-# )
-# print(currency_sales.round(2))
 
 print(df['Marketing_Campaign'].nunique())
 print(df['Marketing_Campaign'].unique())
@@ -1117,53 +903,6 @@ print(df['Marketing_Campaign'].unique())
 trans_count = (df.groupby('Country')['Transaction_Id'].count()
                .sort_values(ascending=False))
 print(trans_count)
-
-# outliers_list2 = []
-
-# for currency in currencies:
-#     currency1_df = df[df['Currency'] == currency]
-
-#     q1 = currency1_df['Sales'].quantile(0.25)
-#     q3 = currency1_df['Sales'].quantile(0.75)
-
-#     iqr = q3 - q1
-
-#     lower_bound = q1 - (1.5 * iqr)
-#     upper_bound = q3 + (1.5 * iqr)
-
-#     sales_outliers2 = currency1_df[
-#         (currency1_df['Sales'] < lower_bound) |
-#         (currency1_df['Sales'] > upper_bound)
-#     ]
-#     outliers_list2.append(sales_outliers2)
-# all_outliers1 = pd.concat(outliers_list2)
-# print(all_outliers1[['Transaction_Id', 'Sales', 'Currency']])
-
-
-# outliers_list = []
-
-# for currency in currencies:
-#     currency1_df = df[df['Currency'] == currency]
-
-#     q1 = currency1_df['Sales'].quantile(0.25)
-#     q3 = currency1_df['Sales'].quantile(0.75)
-
-#     iqr = q3 - q1
-
-#     lower_bound = q1 - (1.5 * iqr)
-#     upper_bound = q3 + (1.5 * iqr)
-
-#     sales_outliers = currency1_df[
-#         (currency1_df["Sales"] < lower_bound) |
-#         (currency1_df["Sales"] > upper_bound)
-#     ]
-
-#     outliers_list.append(sales_outliers)
-
-# all_outliers = pd.concat(outliers_list)
-
-# print(all_outliers[['Transaction_Id', 'Sales', 'Currency']])
-
 
 df['Sales_Outlier'] = 0
 
@@ -1194,46 +933,24 @@ print(outlier_df.shape)
 print(df['Sales_Outlier'].value_counts())
 
 
-# print(os.getcwd())
-
-# df.to_csv(
-#     '/Users/ritchyjeanbaptiste/Documents/Python 2026/Investment-company-analysis/Data/Processed/cleaned_transactions.csv',
-#     index=False
-# )
-
-
-# print(df.shape)
+country_sales_market_df = df[df['Currency'] == 'USD']
+market_campaign_usd = country_sales_market_df.groupby('Marketing_Campaign')[
+    'Sales'].sum()
+market_campaign_usd = market_campaign_usd.sort_values(ascending=False)
+print(market_campaign_usd)
 
 
-# land_sales_market_df = df[df['Currency'] == 'USD']
-# market_campaign_usd = land_sales_market_df.groupby('Marketing_Campaign')[
-#     'Sales'].sum()
-# market_campaign_usd = market_campaign_usd.sort_values(ascending=False)
-# print(market_campaign_usd)
+country_sales_market1_df = df[
+    (df['Currency'] == 'USD') &
+    (df['Country'] == 'United States')
+]
+market_campaign_usd1 = country_sales_market1_df.groupby('Marketing_Campaign').agg(
+    Average_Transactions1_Sales=('Sales', 'mean'),
+    Total_Transactions1=('Transaction_Id', 'count'),
+    Total_Sales1=('Sales', 'sum')
+)
+market_campaign_usd1 = market_campaign_usd1.sort_values(
+    "Total_Sales1", ascending=False)
+print(market_campaign_usd1)
 
 
-# land_sales_market1_df = df[
-#     (df['Currency'] == 'USD') &
-#     (df['Country'] == 'United States')
-# ]
-# market_campaign_usd1 = land_sales_market1_df.groupby('Marketing_Campaign').agg(
-#     Average_Transactions1_Sales=('Sales', 'mean'),
-#     Total_Transactions1=('Transaction_Id', 'count'),
-#     Total_Sales1=('Sales', 'sum')
-# )
-# market_campaign_usd1 = market_campaign_usd1.sort_values(
-#     "Total_Sales1", ascending=False)
-# print(market_campaign_usd1)
-
-
-# price_currency_df = df[df['Currency'] == 'USD']
-# price_quantity_sales1 = price_currency_df[['Price', 'Quantity', 'Sales']]
-
-# correlation1 = price_quantity_sales1.corr()
-# print(correlation1)
-
-
-# corra_df = df[df['Currency'] == 'AED']
-# cor_sales = corra_df[['Price', 'Sales', 'Quantity']]
-# correlation2 = cor_sales.corr()
-# print(correlation2)
