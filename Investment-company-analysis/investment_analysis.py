@@ -101,43 +101,6 @@ sales_products = (
 )
 print(sales_products)
 
-q1 = df[
-    (df['transaction_date'] >= '2025-01-01') &
-    (df['transaction_date'] <= '2025-04-01')
-]
-print(q1)
-
-q2 = df[
-    (df['transaction_date'] >= '2025-04-01') &
-    (df['transaction_date'] <= '2025-07-01')
-]
-print(q2)
-
-q3 = df[
-    (df['transaction_date'] >= '2025-07-01') &
-    (df['transaction_date'] <= '2025-10-01')
-]
-print(q3)
-
-q4 = df[
-    (df['transaction_date'] >= '2025-10-01') &
-    (df['transaction_date'] <= '2026-01-01')
-]
-print(q4)
-
-q1_2026 = df[
-    (df['transaction_date'] >= '2026-01-01') &
-    (df['transaction_date'] <= '2026-04-01')
-]
-print(q1)
-
-q2_2026 = df[
-    (df['transaction_date'] >= '2026-04-01') &
-    (df['transaction_date'] <= '2026-07-01')
-]
-print(q2_2026)
-
-
 print("\nMissing values per column:")
 print(df.isna().sum())
 
