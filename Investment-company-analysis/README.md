@@ -164,15 +164,15 @@ Dashboard Screenshots
 
 Page 1 – Financial Performance
 
-![Financial Performance](Visualizations/01%20-%20Financial_Performance.png)
+![Financial Performance Dashboard](Investment-company-analysis/Visualizations/01-Financial_Performance.png)
 
-Page 2 – Country & Marketing Performance
+Page 2 - Country Marketing Performance 
 
-![Country & Marketing Performance](Visualizations/02%20-%20Country_Marketing_Performance.png)
+![Country Marketing Performance Dashboard](Investment-company-analysis/Visualizations/02_Country_Marketing_Performances.png)
 
-Page 3 – Transaction Analysis
+Page 3 - Transaction Analysis
 
-![Transaction Analysis](Visualizations/03%20-%20Transaction_Analysis.png)
+![Transaction Analysis Dashboard](Investment-company-analysis/Visualizations/03_Transaction_Analysis.png)
 
 
 10. Project Structure
