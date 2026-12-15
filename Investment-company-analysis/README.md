@@ -162,18 +162,14 @@ A currency slicer allows users to filter the report and analyze currencies and c
 
 Dashboard Screenshots
 
-Page 1 – Financial Performance
+1. Financial Performance
+![Financial Performance Dashboard](Investment-company-analysis/Visualizations/01-Financial_Performances.png)
 
-![Financial Performance Dashboard](Investment-company-analysis/Visualizations/01-Financial_Performance.png)
+2. Country Marketing Performance
+![Country Marketing Performance Dashboard](Investment-company-analysis/Visualizations/02_Country_Marketing_Performances1.png)
 
-Page 2 - Country Marketing Performance 
-
-![Country Marketing Performance Dashboard](Investment-company-analysis/Visualizations/02_Country_Marketing_Performances.png)
-
-Page 3 - Transaction Analysis
-
+3. Transaction Analysis
 ![Transaction Analysis Dashboard](Investment-company-analysis/Visualizations/03_Transaction_Analysis.png)
-
 
 10. Project Structure
 
